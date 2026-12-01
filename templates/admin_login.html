@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Administrator sign in</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell narrow">
+        <section class="panel">
+            <p class="eyebrow">Student Feedback Management System</p>
+            <h1>Administrator sign in</h1>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="notice {{ category }}" role="alert">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+            <form method="post" action="{{ url_for('admin_login') }}">
+                <label for="password">Administrator password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+                <button type="submit" class="primary">Sign in</button>
+            </form>
+            <p class="admin-link"><a href="{{ url_for('login') }}">Back to student form</a></p>
+        </section>
+    </main>
+</body>
+</html>

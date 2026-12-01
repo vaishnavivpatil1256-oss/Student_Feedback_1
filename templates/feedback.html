@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Submit Feedback</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Student Feedback Management System</p>
+                <h1>Submit feedback</h1>
+                <p class="muted">Student: <strong>{{ student_name }}</strong> · USN: <strong>{{ usn }}</strong></p>
+            </div>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="notice {{ category }}" role="alert">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="panel">
+            <form method="post" action="{{ url_for('feedback') }}">
+                <div class="form-grid">
+                    <div>
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject" required>
+                            <option value="" disabled selected>Select a subject</option>
+                            {% for subject in subjects %}
+                                <option value="{{ subject }}">{{ subject }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div>
+                        <label for="teacher">Faculty / subject teacher</label>
+                        <input id="teacher" type="text" placeholder="Shown automatically"
+                               readonly aria-live="polite">
+                    </div>
+                </div>
+
+                <fieldset>
+                    <legend>Rating (1 = lowest, 5 = highest)</legend>
+                    <div class="rating-row">
+                        {% for value in range(1, 6) %}
+                            <label class="rating-choice" for="rating-{{ value }}">
+                                <input id="rating-{{ value }}" type="radio" name="rating"
+                                       value="{{ value }}" required>
+                                <span>{{ value }}</span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Choose one feedback statement</legend>
+                    <div class="option-list">
+                        {% for number, text in options.items() %}
+                            <label class="option-card" for="option-{{ number }}">
+                                <input id="option-{{ number }}" type="radio" name="feedback_option"
+                                       value="{{ number }}" required>
+                                <span class="option-number">{{ number }}</span>
+                                <span>{{ text }}</span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+
+                <label for="comments">Comments</label>
+                <textarea id="comments" name="comments" rows="5" maxlength="2000"
+                          placeholder="Write your comments about the faculty member or subject"
+                          required></textarea>
+
+                <div class="button-row">
+                    <button type="submit" class="primary">Submit feedback</button>
+                </div>
+            </form>
+        </section>
+
+        {% if existing %}
+            <section class="panel previous">
+                <h2>Your saved feedback</h2>
+                <p class="muted">Submitting again for a subject updates that subject's saved response.</p>
+                <ul>
+                    {% for row in existing %}
+                        <li><strong>{{ row.subject }}</strong> — rating {{ row.rating }}/5; feedback option {{ row.feedback_option }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('logout') }}" class="logout-form">
+            <button type="submit" class="text-button">Sign out</button>
+        </form>
+    </main>
+
+    <script>
+        const teacherBySubject = {{ subjects | tojson }};
+        const subjectSelect = document.getElementById("subject");
+        const teacherInput = document.getElementById("teacher");
+
+        subjectSelect.addEventListener("change", () => {
+            teacherInput.value = teacherBySubject[subjectSelect.value] || "";
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Feedback saved</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell narrow">
+        <section class="panel success-panel">
+            <p class="eyebrow">Feedback saved</p>
+            <h1>Thank you, {{ student_name }}</h1>
+            <p>Your response for <strong>{{ subject }}</strong> has been saved.</p>
+            <p class="muted">USN: {{ usn }} · Teacher: {{ teacher }} · Rating: {{ rating }}/5</p>
+            <h2>Selected feedback</h2>
+            <blockquote>{{ feedback_text }}</blockquote>
+            <h2>Your comment</h2>
+            <blockquote>{{ comments }}</blockquote>
+            <a class="button-link" href="{{ url_for('feedback') }}">Give feedback for another subject</a>
+            <form method="post" action="{{ url_for('logout') }}" class="logout-form">
+                <button type="submit" class="text-button">Sign out</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

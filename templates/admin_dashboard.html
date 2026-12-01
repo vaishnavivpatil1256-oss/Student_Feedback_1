@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Feedback Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Administrator</p>
+                <h1>Feedback dashboard</h1>
+                <p class="muted">Review submitted responses and rating summaries.</p>
+            </div>
+            <form method="post" action="{{ url_for('admin_logout') }}">
+                <button type="submit" class="text-button">Sign out</button>
+            </form>
+        </header>
+
+        <section class="summary-grid" aria-label="Overall rating summary">
+            <article class="summary-card"><span>Total responses</span><strong>{{ response_count }}</strong></article>
+            <article class="summary-card"><span>Overall average rating</span><strong>{{ average_rating }}/5</strong></article>
+        </section>
+
+        <section class="panel previous">
+            <h2>Subject rating summary</h2>
+            {% if summaries %}
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Subject</th><th>Teacher</th><th>Responses</th><th>Average rating</th></tr></thead>
+                        <tbody>
+                            {% for row in summaries %}
+                                <tr>
+                                    <td>{{ row.subject }}</td><td>{{ row.teacher }}</td>
+                                    <td>{{ row.response_count }}</td><td>{{ row.average_rating }}/5</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="muted">No feedback has been submitted yet.</p>
+            {% endif %}
+        </section>
+
+        <section class="panel previous">
+            <h2>Submitted feedback</h2>
+            {% if records %}
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Submitted</th><th>Student</th><th>USN</th><th>Subject / teacher</th><th>Rating</th><th>Feedback choice and comment</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for row in records %}
+                                <tr>
+                                    <td>{{ row.submitted_at }}</td>
+                                    <td>{{ row.student_name }}</td>
+                                    <td>{{ row.usn }}</td>
+                                    <td>{{ row.subject }}<br><span class="muted">{{ row.teacher }}</span></td>
+                                    <td>{{ row.rating }}/5</td>
+                                    <td><strong>{{ options[row.feedback_option] if options is defined else row.feedback_text }}</strong><br>{{ row.comments }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="muted">No feedback has been submitted yet.</p>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
